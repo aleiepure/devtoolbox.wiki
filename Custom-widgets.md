@@ -1,12 +1,12 @@
 # TextArea
 
-## Description
+### Description
 
 Widget with the ability to display and accept text inside a `GtkSourceView`. It provides buttons to open files, copy, paste and clear the text directly handled by the widget and one customizable action accessed through the `action-clicked` signal.\
 Syntax highlighting is available by setting the property `text-syntax-highlight` and by specifing the language to be used in `text_language_highlight`.
 GtkBuildable interface is provided by the `TextArea` class inside `<object>`.
 
-## Properties
+### Properties
 
 Name | Description | Type | Default value
 -----|-------------|------|--------------
@@ -30,7 +30,7 @@ Name | Description | Type | Default value
 `loading-label` | Label used for long operations blocking the use of the widget (i.e. File loading) | `string` | `"Opening file..."`
 `allow-drag-and-drop` | Whaether or not draging & dropping a file inside the widget opens the file | `boolean` | `True` 
 
-## Signals 
+### Signals 
 
 Name | Paramenters | Description
 -----|-------------|------------
@@ -41,7 +41,7 @@ Name | Paramenters | Description
 `big-file` | • `source_widget` <br> • `user_data` | Emited when the file chosen in the open file dialog is larger than 512 Mb.
 `error` | • `source_widget` <br> • `error_string` <br> • `user_data` | Emited when an error occurs inside the widget. `error_string` contains a description of the problem
 
-## Methods
+### Methods
 
 Name | Description | Return type
 -----|-------------|------------
