@@ -8,6 +8,8 @@
  - [SpinArea](#spinarea)
  - [TextArea](#textarea)
  - [TextFileArea](#textfilearea)
+ - [ImageArea](#imagearea)
+ - [WebviewArea](#webviewarea)
 
 # UtilityTitle
 
@@ -336,7 +338,7 @@ Name | Parameters | Description
 `file-loaded` | • `source_widget` | Emited when the file chosen in the open file dialog is not recognized as text or an image and is finished loading as a generic file.
 `big-file` | • `source_widget` | Emited when the file chosen in the open file dialog is larger than 512 Mb. If this signal is emitted the file is always loaded as a generic one ignoring its content.
 `error` | • `source_widget` <br> • `error_string` <br> • `user_data` | Emited when an error occurs inside the widget. The parameter `error_string` contains a description of the problem.
-`saved` | • `source_widget` <br> • `error_string` | Emitted when the opened file is successfully saved.
+`saved` | • `source_widget` <br> • `saved_file_path` | Emitted when the opened file is successfully saved. The parameter `saved_file_path` contains the path to the new file.
 
 ### Methods
 All the methods inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#methods) plus the following:
@@ -361,3 +363,74 @@ Name | Description | Return type
 `clear()`| Clears the text from the widget, removes additional css classes and sets the currently visible view to `text-area`. | - 
 
 [:arrow_up: top](#)
+
+
+# ImageArea
+
+### Description
+This widget is used to show an image. Buttons to open and clear are always shown. Save and view in an external program are available if enabled with `show-save-btn` and `show-view-btn` respectively.
+GtkBuildable interface is provided by the `ImageArea` class inside the `<object>` tag.
+
+### Properties
+All the properties inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#properties) plus the following:
+Name | Description | Type | Default value
+-----|-------------|------|--------------
+`name` | Title of the widget. | `string` | `""`
+`show-action-btn` | Shows or hides the custom button. | `boolean` | `False`
+`action-btn-name` | Label used as the text for the custom button. | `string` | `""`
+`show-view-btn` | Shows or hides the button to open the image in an external program. | `boolean` | `False`
+`show-clear-btn` | Shows or hides the clear button. | `boolean` | `False`
+`show-save-btn` | Shows or hides the save file button. | `boolean` | `False`
+`show-open-btn` | Shows or hides the open file button. | `boolean` | `False`
+`loading-label` | Label used for long operations blocking the use of the widget (i.e. File loading). | `string` | `"Opening file..."`
+`allow-drag-and-drop` | Whaether or not draging & dropping a file inside the widget opens it. | `boolean` | `True` 
+
+### Signals
+All the signals inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#signals) plus the following:
+Name | Parameters | Description
+-----|-------------|------------
+`action-clicked` | • `source_widget` | Emited when the user clicks the custom action button.
+`view-cleared` | • `source_widget` | Emited when the user clicks the clear button.
+`image-loaded` | • `source_widget` | Emited when the file chosen in the open file dialog is recognized as an image and is finished loading.
+`error` | • `source_widget` <br> • `error_string` | Emited when an error occurs inside the widget. The parameter `error_string` contains a description of the problem.
+`saved` | • `source_widget` <br> • `saved_file_path` | Emitted when the opened file is successfully saved. The parameter `saved_file_path` contains the path to the new file.
+
+### Methods
+All the methods inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#methods) plus the following:
+Name | Description | Return type
+-----|-------------|------------
+`clear()` | Clears the image and restores the widget to the initial state. | -
+`set_file(file:GFile)` | Sets the file to be shown as the image. | -
+`get_file()` | Gets the files shown as the image. | `GFile`
+`set_visible_view(view_name:str)` | Sets the currently visible view. The only possible values are `image` and `loading`. Values other than the ones specified will cause an error. | -
+`set_loading_lbl(loading_lbl:str)` | Sets the property `loading-label`. | -
+`set_action_btn_sensitive(sensitive:bool)` | Sets if the custom action button is sensitive to user actions. | -
+
+[:arrow_up: top](#)
+
+
+# WebviewArea
+
+### Description
+This widget is used to display a webkit webview to load HTML content. All user interactions are locked (context menu, reload, going backward/forward, file download, ecc.).  
+
+URLs pointing to sites other than the loaded one are opened in the system's default browser.  
+For example, if the loaded URL is `https://www.example.com/homepage.html` and the user clicks inside the page on a link to `https://www.example.com/homepage.html#section1`, this will be opened inside the webview, but if the user clicks a link pointing to `https://another.link/`, the default browser is going to handle it.
+
+GtkBuildable interface is provided by the `WebviewArea` class inside the `<object>` tag.
+
+### Properties
+All the properties inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#properties) plus the following:
+Name | Description | Type | Default value
+-----|-------------|------|--------------
+`name` | Title of the widget. | `string` | `""`
+`show-spinner` | Shows or hides the loading spinner on the widget's titlebar. | `boolean` | `False`
+
+### Signals
+All the signals are inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#signals). This widget does not define custom signals.
+
+### Methods
+All the methods inherited from [AdwBin](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.2/class.Bin.html#methods) plus the following:
+Name | Description | Return type
+-----|-------------|------------
+`load_uri(uri:str)` | Loads the specified URI in the webview. | -
