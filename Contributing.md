@@ -1,4 +1,4 @@
-Devtoolbox is a linux app build with Python using the GTK4 toolkit with libadwaita. The only officially supported packaging format is Flatpak.
+Devtoolbox is a Linux app built with Python using the GTK4 toolkit with libadwaita. The only officially supported packaging format is Flatpak.
 
 # Install from source code
 To install the latest snapshot make sure you have the following dependencies on your system:
@@ -39,7 +39,7 @@ Along with GTK4, libadwaita and GtkSourceView widgets, several custom ones are a
  -  [[Custom widgets]]
 
  # REUSE
- This project is [REUSE](https://reuse.software/) compliant and thus <u>**all**</u> files must have a licese clearly stated at the beginning in the form
+ This project is [REUSE](https://reuse.software/) compliant and thus <u>**all**</u> files must have a license clearly stated at the beginning with this form:
 ```python
 # Copyright (C) <year> <author name>
 # SPDX-Licence-Identifier: <SPDX licence (i.e. GPL-3.0-or-later)>
