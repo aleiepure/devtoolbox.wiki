@@ -25,7 +25,7 @@ To translate to a new language you are going to first fork the repo. After that,
 1. Add your language's two-letter code in the `LINGUAS` file (i.e `it.po`, country-specific variations are supported by specifying the country code like `en_us.po`). 
 2. Next, copy the file `devtoolbox.pot` in the same folder and rename it to the same two-letter code used in the previous step.
 3. Inside the new file, all the English strings used in the program have an empty translation to be filled in. I recommend a program like Poedit or similar to help with the translation work and to check if everything is valid.\
-Make sure to look at comments and contexts to ensure a correct meaning (i.e. verb vs noun). Respect capitalizations, don't translate interpolated variable names (names inside `{}`) and stick to a convension (i.e. don't mix clicked and pressed referring to the action of interacting with a button)
+Make sure to look at comments and contexts to ensure a correct meaning (i.e. verb vs noun). Respect capitalizations, don't translate interpolated variable names (names inside `{}`) and stick to a convention (i.e. don't mix clicked and pressed referring to the action of interacting with a button). A special translatable string with translator names is available to add your name to.
 4. To see the translated version of the app you need to install it locally as described [here](#install-from-source-code), making sure the system language is set to the one you're translating in.
 
 Once everything is done and working, feel free to open a PR. Remember that this project is [REUSE](https://reuse.software/). See the [REUSE](#reuse) section to learn what this means and how it affects translations.
