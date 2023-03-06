@@ -6,11 +6,11 @@ To install the latest snapshot make sure you have the following dependencies on 
  - `org.gnome.Sdk 43` (flatpak)
  - `flatpak-builder` (system package manager)
 
-Then use the following commands to build and install:
+Then use the following commands to build and install after creating the `repo` and `build` directories (they can have any name):
 ```
 git clone https://github.com/aleiepure/devtoolbox.git
 cd devtoolbox
-flatpak-builder --repo=devtoolbox --force-clean --user path/to/build/dir me.iepure.devtoolbox.json
+flatpak-builder --repo=</path/to/repo/dir/> --force-clean --user </path/to/build/dir/> me.iepure.devtoolbox.json
 flatpak remote-add --user devtoolbox devtoolbox --no-gpg-verify
 flatpak install --user devtoolbox me.iepure.devtoolbox
 ```
@@ -18,6 +18,7 @@ To run the app use
 ```
 flatpak run me.iepure.devtoolbox
 ```
+Remember to uninstall any source-build versions before downloading the latest stable one from Flathub.
 
 # Translations
 For the moment translations are handled manually with `.po` files.  
@@ -26,9 +27,18 @@ To translate to a new language you are going to first fork the repo. After that,
 2. Next, copy the file `devtoolbox.pot` in the same folder and rename it to the same two-letter code used in the previous step.
 3. Inside the new file, all the English strings used in the program have an empty translation to be filled in. I recommend a program like Poedit or similar to help with the translation work and to check if everything is valid.\
 Make sure to look at comments and contexts to ensure a correct meaning (i.e. verb vs noun). Respect capitalizations, don't translate interpolated variable names (names inside `{}`) and stick to a convention (i.e. don't mix clicked and pressed referring to the action of interacting with a button). Don't forget to replace the `translator-credits` string with your name.
-4. To see the translated version of the app you need to install it locally as described [here](#install-from-source-code), making sure the system language is set to the one you're translating in.
+4. To see the translated version of the app you can install it locally using a [bundle](#bundle-creation) or, after opening a PR, you can install the build artifact, making sure the system language is set to the one you're translating in.
 
 Once everything is done and working, feel free to open a PR. Remember that this project is [REUSE](https://reuse.software/) compliant. See the [REUSE section](#reuse) below to learn what this means and how it affects translations.
+
+### Bundle creation and installation
+Assuming an x86_64 architecture, run inside the working directory the following commands after creating the `repo` and `build` directories (they can have any name):
+```
+flatpak-builder --repo=</path/to/repo/dir/> --force-clean --user </path/to/build/dir/> me.iepure.devtoolbox.json
+flatpak build-export --arch=x86_64 </path/to/repo/dir/> </path/to/build/dir/>
+flatpak build-bundle --arch=x86_64 </path/to/repo/dir/> output.flatpak me.iepure.devtoolbox
+flatpak install output.flatpak
+```
 
 # Code contributions
 When contributing to the source code, use the same style and conventions present in the files already in the repo.
