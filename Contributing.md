@@ -29,7 +29,7 @@ To translate to a new language you are going to first fork the repo. After that,
 Make sure to look at comments and contexts to ensure a correct meaning (i.e. verb vs noun). Respect capitalizations, don't translate interpolated variable names (names inside `{}`) and stick to a convention (i.e. don't mix clicked and pressed referring to the action of interacting with a button). Don't forget to replace the `translator-credits` string with your name.
 4. To see the translated version of the app you can install it locally using a [bundle](#bundle-creation) or, after opening a PR, you can install the build artifact, making sure the system language is set to the one you're translating in.
 
-Once everything is done and working, feel free to open a PR. Remember that this project is [REUSE](https://reuse.software/) compliant. See the [REUSE section](#reuse) below to learn what this means and how it affects translations.
+Once everything is done and working, feel free to open a PR. Remember that this project is [REUSE](https://reuse.software/) compliant and **must have your copyright information and an `SPDX-License-Identifier` clearly stated** in the top comments. See the [REUSE section](#reuse) below to learn more about syntax and how to use REUSE tools.
 
 ### Bundle creation and installation
 Assuming an x86_64 architecture, run inside the working directory the following commands after creating the `repo` and `build` directories (they can have any name):
@@ -49,7 +49,7 @@ Along with GTK4, libadwaita and GtkSourceView widgets, several custom ones are a
  -  [[Custom widgets]]
 
  # REUSE
- This project is [REUSE](https://reuse.software/) compliant and thus <u>**all**</u> files must have a license clearly stated at the beginning with this form:
+ This project is [REUSE](https://reuse.software/) compliant and thus <u>**all**</u> files must have a license clearly stated at the beginning using this format:
 ```python
 # Copyright (C) <year> <author name>
 # SPDX-Licence-Identifier: <SPDX licence (i.e. GPL-3.0-or-later)>
