@@ -21,15 +21,7 @@ flatpak run me.iepure.devtoolbox
 Remember to uninstall any source-build versions before downloading the latest stable one from Flathub.
 
 # Translations
-For the moment translations are handled manually with `.po` files.  
-To translate to a new language you are going to first fork the repo. After that, you will be working in the `po/` directory. 
-1. Add your language's two-letter code in the `LINGUAS` file (i.e `it.po`, country-specific variations are supported by specifying the country code like `en_us.po`). 
-2. Next, copy the file `devtoolbox.pot` in the same folder and rename it to the same two-letter code used in the previous step.
-3. Inside the new file, all the English strings used in the program have an empty translation to be filled in. I recommend a program like Poedit or similar to help with the translation work and to check if everything is valid.\
-Make sure to look at comments and contexts to ensure a correct meaning (i.e. verb vs noun). Respect capitalizations, don't translate interpolated variable names (names inside `{}`) and stick to a convention (i.e. don't mix clicked and pressed referring to the action of interacting with a button). Don't forget to replace the `translator-credits` string with your name.
-4. To see the translated version of the app you can install it locally using a [bundle](#bundle-creation) or, after opening a PR, you can install the build artifact, making sure the system language is set to the one you're translating in.
-
-Once everything is done and working, feel free to open a PR. Remember that this project is [REUSE](https://reuse.software/) compliant and **must have your copyright information and an `SPDX-License-Identifier` clearly stated** in the top comments. See the [REUSE section](#reuse) below to learn more about syntax and how to use REUSE tools.
+Translations are handled via [Weblate](https://hosted.weblate.org/engage/devtoolbox/). Feel free to add your language or contribute to an existing one.
 
 ### Bundle creation and installation
 Assuming an x86_64 architecture, run inside the working directory the following commands after creating the `repo` and `build` directories (they can have any name):
