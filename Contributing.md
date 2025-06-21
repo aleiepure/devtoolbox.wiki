@@ -1,4 +1,4 @@
-Devtoolbox is a Linux app built with Python using the GTK4 toolkit with libadwaita.
+Dev Toolbox is a Linux app built with Python using the GTK4 toolkit with libadwaita.
 The only officially supported packaging format is Flatpak.
 
 # Install from source code
